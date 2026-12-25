@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>SPACE EXPLORER | Doon Castle International School</title>
+<style>
+:root{--bg:#070b18;--panel:#101a31;--panel2:#152440;--line:#293d62;--text:#eef5ff;--muted:#b4c3dc;--blue:#70d5ff;--violet:#a78bfa;--gold:#ffc879;--green:#77e0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203b68 0,#0b1428 40%,var(--bg) 75%);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 70px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0b1730aa,#070b18cc)}
+header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 80% 24%,#b7d8ff 45%,transparent 55%),radial-gradient(2px 2px at 68% 70%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 28% 78%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 90% 52%,#fff 45%,transparent 55%);background-size:260px 230px;opacity:.7;animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:translateY(-8px)}}
+.hero-content{position:relative;max-width:900px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-size:.78rem;font-weight:800}
+h1{font-size:clamp(3rem,9vw,6.8rem);line-height:.98;margin:18px 0;background:linear-gradient(100deg,#fff,#8edbff 48%,#c6a8ff);background-clip:text;color:transparent;letter-spacing:-.06em}
+.hero-sub{font-size:clamp(1.05rem,2.5vw,1.45rem);color:#d4e2f7;max-width:720px;margin:20px auto 30px}
+.school{color:#9fb5d8;font-size:.95rem}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #55729e;border-radius:999px;padding:12px 20px;color:white;background:#172a49;font-weight:750;cursor:pointer;transition:.2s}
+.btn.primary{background:linear-gradient(100deg,#167ca9,#6554bd);border:0}.btn:hover{transform:translateY(-2px);filter:brightness(1.15);text-decoration:none}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#080f20ed;backdrop-filter:blur(14px);border-bottom:1px solid #263959}
+nav a{padding:8px 13px;border-radius:20px;color:#dce9ff;font-size:.9rem}nav a:hover{background:#1b3154;text-decoration:none}
+main{max-width:1150px;margin:auto;padding:26px 20px 70px}.section{padding:54px 0;scroll-margin-top:80px}
+.section-head{max-width:780px;margin-bottom:24px}.kicker{color:var(--violet);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}
+h2{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:8px 0 14px;letter-spacing:-.035em}h3{margin:0 0 8px;color:#d8e8ff;font-size:1.15rem}
+p{color:var(--muted);margin:9px 0}.lead{font-size:1.12rem;color:#d2def1}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#142440,#0e192d);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 40px #0002}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.tag{display:inline-block;border:1px solid #3c5b82;border-radius:99px;padding:4px 10px;color:#bfe9ff;font-size:.75rem;font-weight:700;margin:3px 4px 3px 0}
+.visual{background:#050914;border:1px solid #30466b;border-radius:20px;overflow:hidden;position:relative}.visual canvas{display:block;width:100%;height:390px}.visual-label{position:absolute;left:16px;top:12px;color:#d5eaff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;background:#071326b8;padding:5px 9px;border-radius:8px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:15px}.control{flex:1;min-width:190px;background:#0b1629;border:1px solid #263b5d;border-radius:12px;padding:12px}.control label{display:flex;justify-content:space-between;color:#dce8fa;font-size:.85rem;font-weight:700}.control input{width:100%;accent-color:#78d7ff;margin-top:9px}
+select{background:#0b1629;color:white;border:1px solid #425d83;border-radius:10px;padding:10px}
+.note{border-left:3px solid var(--gold);background:#211d1b;padding:13px 16px;border-radius:8px;color:#f0dfc8;margin:14px 0}.formula{font-family:Georgia,serif;font-size:1.4rem;color:#fff;text-align:center;background:#0a1426;border:1px solid #2d4366;padding:18px;border-radius:14px;margin:16px 0}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mission{cursor:pointer;text-align:left;width:100%;height:100%;color:inherit}.mission.active{border-color:#7bcfff;box-shadow:0 0 0 1px #7bcfff,0 12px 35px #0c5c8b33}.mission .year{font-size:1.8rem;color:var(--blue);font-weight:900}.mission small{color:#a9bad5}
+.satellite-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}.mission-info{min-height:300px}.mission-info .big{font-size:2.3rem;color:var(--blue);font-weight:900}
+.fact-list{padding-left:20px;color:var(--muted)}.fact-list li{margin:8px 0}.two-col{columns:2;column-gap:32px}.footer{border-top:1px solid #243957;text-align:center;padding:34px 20px;color:#9eb0cc;background:#080f1e}
+.small{font-size:.86rem;color:#9fb2cf}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#173e43;color:#9af0d0;font-size:.75rem;font-weight:800}
+details{background:#111e35;border:1px solid #2b4266;border-radius:12px;padding:14px 16px;margin:10px 0}summary{cursor:pointer;font-weight:750;color:#e4efff}details p{margin-bottom:0}
+@media(max-width:760px){.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.timeline{grid-template-columns:1fr}.satellite-layout{grid-template-columns:1fr}.visual canvas{height:300px}.two-col{columns:1}header{min-height:78vh}}
+
+/* New learning games and life-cycle panels */
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.game-actions button,.game-card button{font:inherit}
+.game-btn{border:1px solid #55729e;border-radius:12px;padding:9px 14px;color:#fff;background:#183253;cursor:pointer;font-weight:750}
+.game-btn.primary{background:linear-gradient(100deg,#167ca9,#6554bd);border:0}
+.game-btn:disabled{opacity:.5;cursor:not-allowed}
+.life-track{display:flex;gap:10px;align-items:stretch;overflow-x:auto;padding:8px 2px 14px}
+.life-step{min-width:145px;flex:1;background:#101e36;border:1px solid #30496e;border-radius:14px;padding:14px;text-align:center}
+.life-step .orb{width:48px;height:48px;border-radius:50%;margin:0 auto 9px;background:radial-gradient(circle at 35% 30%,#fff7bd,#ffb64b 35%,#d85b30 70%,#552044);box-shadow:0 0 22px #ffae5570}
+.life-step:nth-child(2) .orb{background:radial-gradient(circle at 35% 30%,#fff,#9fe7ff 45%,#4474bd);box-shadow:0 0 22px #8bdcff66}
+.life-step:nth-child(3) .orb{background:radial-gradient(circle at 35% 30%,#fff,#ffce75 35%,#d64b37 70%,#552044)}
+.life-step:nth-child(4) .orb{background:radial-gradient(circle at 35% 30%,#fff,#c5b7ff 30%,#6e4ca6 65%,#160d30);box-shadow:0 0 25px #b39bff66}
+.life-arrow{align-self:center;color:#78d7ff;font-size:1.4rem}
+.game-feedback{min-height:28px;color:#9af0d0;font-weight:700;margin-top:10px}
+.game-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.game-options button{border:1px solid #39577d;border-radius:12px;padding:12px;background:#0b1629;color:#eaf4ff;text-align:left;cursor:pointer}
+.game-options button:hover{border-color:#80d8ff;background:#172b49}
+.quiz-progress{height:8px;background:#091426;border-radius:99px;overflow:hidden;margin:12px 0}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#58c9f4,#a78bfa);transition:width .2s}
+@media(max-width:760px){.game-grid{grid-template-columns:1fr}.life-step{min-width:130px}.life-track{padding-bottom:12px}}
+
+</style>
+</head>
+<body>
+<header id="home">
+ <div class="hero-content">
+  <div class="eyebrow">A journey through space science</div>
+  <h1>SPACE<br>EXPLORER</h1>
+  <p class="hero-sub">Discover the extreme gravity of black holes and the story of India's pioneering Rohini satellites.</p>
+  <div class="school">A School Project · Doon Castle International School</div>
+  <div class="actions"><a class="btn primary" href="#blackhole">Explore Black Holes</a><a class="btn" href="#rohini">Discover Rohini</a></div>
+ </div>
+</header>
+<nav>
+ <a href="#home">Home</a><a href="#blackhole">Black Hole</a><a href="#simulation">Live Simulation</a><a href="#rohini">Rohini Satellite</a><a href="#facts">Space Facts</a><a href="#games">Games & Quiz</a><a href="#conclusion">Conclusion</a>
+</nav>
+<main>
+<section class="section" id="intro">
+ <div class="section-head"><div class="kicker">Welcome, explorer</div><h2>Two stories. One universe.</h2><p class="lead">Space is filled with natural wonders and human-made technology. This project explores a powerful natural object—a black hole—and an important chapter in India's space journey—the Rohini satellite programme.</p></div>
+ <div class="grid">
+  <article class="card span-6"><span class="tag">ASTRONOMY</span><h3>Black Hole Simulation</h3><p>Learn how gravity affects matter and light near a black hole. Explore the event horizon, accretion disk, orbital motion and gravitational lensing through an interactive educational model.</p><a href="#blackhole">Explore the science →</a></article>
+  <article class="card span-6"><span class="tag">INDIAN SPACE HISTORY</span><h3>Rohini Satellite</h3><p>Discover how ISRO's Rohini programme helped India test satellites, sensors and launch vehicles, including the successful RS-1 mission in 1980.</p><a href="#rohini">Explore the missions →</a></article>
+ </div>
+</section>
+
+<section class="section" id="blackhole">
+ <div class="section-head"><div class="kicker">01 · The cosmic giant</div><h2>What is a black hole?</h2><p class="lead">A black hole is a region of space where gravity is so strong that nothing can escape after crossing its event horizon—not even light.</p></div>
+ <div class="grid">
+  <article class="card span-7"><h3>How can one form?</h3><p>Some black holes form when a very massive star reaches the end of its life. During the star's lifetime, energy from its core helps balance the inward pull of gravity. When the core can no longer support itself, it may collapse. If the remaining core is massive enough, a black hole can form.</p><p>Not every star becomes a black hole. The final result depends on the star's mass and how it evolves.</p></article>
+  <article class="card span-5"><h3>Remember</h3><p>Black holes are not empty holes and they do not pull in everything across the universe like cosmic vacuum cleaners. At a safe distance, objects can orbit a black hole just as planets orbit stars.</p><span class="tag">EXTREME GRAVITY</span><span class="tag">CURVED SPACETIME</span></article>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card span-6"><h3>Event horizon</h3><p>The event horizon is the boundary around a black hole. Once something crosses it, it cannot return to the outside because doing so would require travelling faster than light.</p></article>
+  <article class="card span-6"><h3>Accretion disk</h3><p>Gas and dust may orbit a black hole in a flattened, spinning structure called an accretion disk. The material can become extremely hot and glow brightly. The disk is outside the event horizon.</p></article>
+  <article class="card span-6"><h3>Singularity</h3><p>In classical general relativity, the centre is described as a singularity, where the theory predicts extreme conditions. Scientists do not yet have a complete theory that explains the physics of this region.</p></article>
+  <article class="card span-6"><h3>Relativistic jets</h3><p>Some black-hole systems have narrow jets of energetic particles that shoot outward from the region around the black hole. These jets do not escape from inside the event horizon.</p></article>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Gravitational lensing: gravity bends light</h3><p>Gravity affects the path of light. When light from a distant object passes near a black hole, its path can bend. This is called gravitational lensing. It can distort background objects and, in some viewing arrangements, create bright arcs or ring-like patterns.</p></div>
+</section>
+
+<section class="section" id="simulation">
+ <div class="section-head"><div class="kicker">02 · Interactive science lab</div><h2>Black Hole Simulation</h2><p class="lead">Watch particles orbit a central black hole. Change the model settings and observe how the visual motion responds.</p></div>
+ <div class="visual"><canvas id="blackCanvas" aria-label="Animated educational black hole visualization"></canvas><div class="visual-label">Live educational model · not to scale</div></div>
+ <div class="controls">
+  <div class="control"><label for="mass">Model gravity <output id="massVal">60%</output></label><input id="mass" type="range" min="20" max="100" value="60"></div>
+  <div class="control"><label for="speed">Particle speed <output id="speedVal">1.0×</output></label><input id="speed" type="range" min="3" max="20" value="10"></div>
+  <button class="btn" id="pauseBtn" type="button">Pause animation</button>
+  <button class="btn" id="resetBtn" type="button">Reset</button>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card span-7"><h3>How to use the simulation</h3><ol class="fact-list"><li>Observe the dark centre and glowing ring.</li><li>Move the model-gravity slider and watch the particle paths change.</li><li>Adjust particle speed to change the animation pace.</li><li>Press Pause to study one frame, then Resume to continue.</li></ol></article>
+  <article class="card span-5"><h3>What does it represent?</h3><p>The central dark region represents the black hole, the glowing band represents an accretion disk, and the moving dots represent orbiting material. The animation is a visual learning aid, not a full general-relativity calculation.</p></article>
+ </div>
+ <div class="formula">F = G × M × m ÷ r²</div>
+ <p class="small">For a simplified Newtonian model: F is gravitational force, G is the gravitational constant, M and m are the masses, and r is the distance between their centres. This equation introduces gravity but does not fully describe a black hole near its event horizon. A realistic strong-gravity model requires Einstein's general theory of relativity.</p>
+</section>
+
+<section class="section" id="rohini">
+ <div class="section-head"><div class="kicker">03 · India's space journey</div><h2>The Rohini Satellite Programme</h2><p class="lead">The Rohini satellite series was developed by the Indian Space Research Organisation (ISRO). It helped India build experience in satellite technology and launching spacecraft with its own launch vehicle.</p></div>
+ <div class="satellite-layout">
+  <div class="visual"><canvas id="orbitCanvas" aria-label="Animated satellite orbiting Earth"></canvas><div class="visual-label">Satellite orbit illustration</div></div>
+  <article class="card mission-info" id="missionInfo"><span class="pill">SELECT A MISSION</span><div class="big">1980</div><h3>Rohini RS-1</h3><p>Launched on 18 July 1980 by India's SLV-3 launch vehicle. It became the first satellite successfully placed in orbit by an Indian launch vehicle.</p><p class="small">Choose a mission card below to explore more.</p></article>
+ </div>
+ <div class="timeline" style="margin-top:16px">
+  <button class="card mission active" data-mission="rs1" type="button"><div class="year">RS-1</div><h3>18 July 1980</h3><p>India's successful indigenous satellite launch milestone.</p><small>Approx. mass: 35 kg · SLV-3</small></button>
+  <button class="card mission" data-mission="rsd1" type="button"><div class="year">RS-D1</div><h3>31 May 1981</h3><p>Experimental Earth-observation camera mission.</p><small>Approx. mass: 38 kg · SLV-3</small></button>
+  <button class="card mission" data-mission="rsd2" type="button"><div class="year">RS-D2</div><h3>17 April 1983</h3><p>Smart Sensor Camera and Earth-observation experiments.</p><small>Approx. mass: 41.5 kg · SLV-3</small></button>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card span-6"><h3>Rohini RS-1</h3><p>RS-1 was launched on 18 July 1980 using SLV-3. It had a mass of about 35 kg and carried instruments used to study satellite performance and conditions in orbit. Its success demonstrated India's ability to place a satellite in orbit using an Indian launch vehicle.</p></article>
+  <article class="card span-6"><h3>Rohini RS-D1</h3><p>RS-D1 was launched on 31 May 1981. It carried an experimental Earth-observation camera using a linear array of detectors. It did not reach its intended orbit and remained in orbit for about nine days. The experiment still provided useful technical experience.</p></article>
+  <article class="card span-6"><h3>Rohini RS-D2</h3><p>RS-D2 was launched on 17 April 1983. It carried a Smart Sensor Camera for Earth-observation experiments and collected images in visible and infrared bands. These images helped researchers study features such as land, vegetation and water.</p></article>
+  <article class="card span-6"><h3>What is SLV-3?</h3><p>SLV-3 means Satellite Launch Vehicle-3. It was India's experimental satellite launch vehicle. It had four stages and used solid propellant. Its successful RS-1 mission was a major step towards India's independent satellite-launch capability.</p></article>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>How does a satellite camera work?</h3><p>An Earth-observation camera detects energy reflected or emitted by Earth's surface. Different surfaces interact with light in different ways. Sensors record this energy and convert it into data. The information can be sent to ground stations and processed for scientific study, mapping and environmental observation.</p><div class="note">The RS-D2 Smart Sensor Camera was a scientific Earth-observation instrument—not an ordinary laptop webcam.</div></div>
+</section>
+
+
+<section class="section" id="life-cycles">
+ <div class="section-head"><div class="kicker">04 · From stars to space missions</div><h2>Life Cycles in Space</h2>
+ <p class="lead">Stars change over millions or billions of years. Satellites also follow a mission life cycle, from planning and launch to collecting data and eventually ending their mission.</p></div>
+ <article class="card">
+  <h3>Life cycle of a massive star that may form a black hole</h3>
+  <div class="life-track" aria-label="Massive star life cycle">
+   <div class="life-step"><div class="orb"></div><b>Nebula</b><p class="small">A cloud of gas and dust where stars can begin forming.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb"></div><b>Massive star</b><p class="small">Gravity gathers material; the hot core releases energy.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb"></div><b>Supernova</b><p class="small">The star's outer layers can be blasted into space.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb"></div><b>Black hole</b><p class="small">If the remaining core is massive enough, it can collapse into a black hole.</p></div>
+  </div>
+  <div class="note">Not every star becomes a black hole. Lower-mass stars follow a different path and can end as white dwarfs.</div>
+ </article>
+ <article class="card" style="margin-top:16px">
+  <h3>Life cycle of a satellite mission</h3>
+  <div class="life-track">
+   <div class="life-step"><div class="orb" style="background:radial-gradient(circle,#fff,#a78bfa,#30235c)"></div><b>1. Design</b><p class="small">Scientists define the mission and build the satellite.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb" style="background:radial-gradient(circle,#fff,#70d5ff,#14518a)"></div><b>2. Testing</b><p class="small">Systems and instruments are checked on Earth.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb" style="background:radial-gradient(circle,#fff,#ffc879,#a44b25)"></div><b>3. Launch & orbit</b><p class="small">A launch vehicle carries it into its planned orbit.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb" style="background:radial-gradient(circle,#fff,#77e0bd,#1b6b68)"></div><b>4. Observe</b><p class="small">Instruments collect information and send data to Earth.</p></div><div class="life-arrow">→</div>
+   <div class="life-step"><div class="orb" style="background:radial-gradient(circle,#ddd,#65758c,#202b42)"></div><b>5. End of mission</b><p class="small">The satellite is retired or follows a planned disposal process.</p></div>
+  </div>
+ </article>
+</section>
+
+<section class="section" id="games">
+ <div class="section-head"><div class="kicker">05 · Space arcade</div><h2>Games, Challenges & Quiz</h2><p class="lead">Play, learn and test your knowledge of black holes, Rohini satellites and space science. Each game works right here on this website.</p></div>
+ <div class="game-grid">
+  <article class="card game-card"><span class="tag">GAME 1 · ORDER CHALLENGE</span><h3>Build a Star's Life Cycle</h3><p>Choose the stages in the correct order, from the beginning of a massive star to a possible black hole.</p>
+   <div id="starChoices" class="game-options"></div><div class="game-feedback" id="starFeedback" aria-live="polite">Tap the stages in order.</div>
+   <div class="game-actions"><button class="game-btn" id="starReset">Restart game</button></div>
+  </article>
+  <article class="card game-card"><span class="tag">GAME 2 · MISSION MATCH</span><h3>Match the Rohini Missions</h3><p>Choose the correct mission for each clue.</p>
+   <b id="missionClue">Which mission carried the Smart Sensor Camera?</b>
+   <div class="game-options" id="missionOptions">
+    <button data-answer="rs1">Rohini RS-1</button><button data-answer="rsd1">Rohini RS-D1</button><button data-answer="rsd2">Rohini RS-D2</button><button data-answer="slv3">SLV-3</button>
+   </div><div class="game-feedback" id="missionFeedback" aria-live="polite"></div>
+   <div class="game-actions"><button class="game-btn" id="missionNext">Next clue</button></div>
+  </article>
+  <article class="card game-card"><span class="tag">GAME 3 · TRUE OR FALSE</span><h3>Space Fact Sprint</h3><p id="tfQuestion">A black hole's event horizon is a boundary.</p>
+   <div class="game-actions"><button class="game-btn primary" data-tf="true">True</button><button class="game-btn" data-tf="false">False</button></div>
+   <div class="game-feedback" id="tfFeedback" aria-live="polite">Choose your answer.</div><div class="small" id="tfScore">Score: 0 / 0</div>
+   <div class="game-actions"><button class="game-btn" id="tfNext">Next statement</button></div>
+  </article>
+  <article class="card game-card"><span class="tag">GAME 4 · GRAVITY LAB</span><h3>Orbit or Escape?</h3><p>In this simplified learning game, choose what a particle is doing in each situation. This is a concept game, not a real orbital calculator.</p>
+   <b id="gravityPrompt">A particle travels around the black hole while staying outside the event horizon.</b>
+   <div class="game-options" id="gravityOptions"><button data-gravity="orbit">Orbiting</button><button data-gravity="inside">Inside the event horizon</button><button data-gravity="disk">Part of the accretion disk</button></div>
+   <div class="game-feedback" id="gravityFeedback" aria-live="polite">Pick the best description.</div>
+   <div class="game-actions"><button class="game-btn" id="gravityNext">Next challenge</button></div>
+  </article>
+ </div>
+ <article class="card" style="margin-top:16px" id="spaceQuiz">
+  <span class="tag">FINAL CHALLENGE · 8 QUESTIONS</span><h3>Space Explorer Quiz</h3><p>Questions cover black holes, the Rohini RS-1, RS-D1, RS-D2 and general space facts. Choose one answer and check your score at the end.</p>
+  <div class="quiz-progress"><span id="quizBar"></span></div><div class="small" id="quizCount">Question 1 of 8</div>
+  <h3 id="quizQuestion" style="margin-top:14px">Loading quiz…</h3>
+  <div class="game-options" id="quizOptions"></div>
+  <div class="game-feedback" id="quizFeedback" aria-live="polite"></div>
+  <div class="game-actions"><button class="game-btn primary" id="quizNext" disabled>Next question</button><button class="game-btn" id="quizRestart">Restart quiz</button></div>
+ </article>
+</section>
+
+<section class="section" id="facts">
+ <div class="section-head"><div class="kicker">06 · Quick knowledge</div><h2>Interesting Space Facts</h2></div>
+ <div class="grid">
+  <article class="card span-4"><h3>01 · Light can bend</h3><p>Gravity can change the path of light. This effect is called gravitational lensing.</p></article>
+  <article class="card span-4"><h3>02 · Event horizon</h3><p>Inside this boundary, escape to the outside is impossible.</p></article>
+  <article class="card span-4"><h3>03 · ISRO</h3><p>The Indian Space Research Organisation was established in 1969.</p></article>
+  <article class="card span-4"><h3>04 · Rohini RS-1</h3><p>It was successfully launched on 18 July 1980.</p></article>
+  <article class="card span-4"><h3>05 · SLV-3</h3><p>India's experimental SLV-3 launch vehicle had four stages.</p></article>
+  <article class="card span-4"><h3>06 · RS-D2</h3><p>It carried a Smart Sensor Camera for Earth-observation experiments.</p></article>
+ </div>
+</section>
+
+<section class="section" id="conclusion">
+ <div class="section-head"><div class="kicker">07 · What we learned</div><h2>Project Conclusion</h2><p class="lead">Through this project, we explored two important areas of space science.</p></div>
+ <div class="card"><p>The black hole section explains how extremely strong gravity affects matter and light, while the Rohini section shows how India developed its satellite and launch-vehicle technology. These topics demonstrate the importance of curiosity, scientific observation, mathematics, engineering and teamwork. Space research continues to expand our knowledge of the universe and our ability to use technology for the benefit of society.</p><h3>Thank you for exploring space!</h3></div>
+ <h3 style="margin-top:28px">Frequently Asked Questions</h3>
+ <details><summary>Can light escape from a black hole?</summary><p>Not after it crosses the event horizon. Outside the event horizon, light can still travel away, although its path may be bent by gravity.</p></details>
+ <details><summary>Is the black hole animation a real scientific simulation?</summary><p>It is an educational visual model. It illustrates a few ideas but does not solve Einstein's equations or reproduce all physical effects around a real black hole.</p></details>
+ <details><summary>Why is Rohini RS-1 important?</summary><p>It was the first satellite successfully placed in orbit by an Indian launch vehicle, SLV-3, on 18 July 1980.</p></details>
+ <details><summary>Was the Rohini camera an ordinary webcam?</summary><p>No. The RS-D2 Smart Sensor Camera was a scientific instrument designed for Earth-observation experiments.</p></details>
+</section>
+<section class="section" id="references">
+ <div class="section-head"><div class="kicker">Learn more</div><h2>References & Further Reading</h2><p>Use trusted scientific and institutional sources for additional research.</p></div>
+ <div class="card"><ul class="fact-list"><li><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener">NASA — Black Holes</a></li><li><a href="https://www.isro.gov.in/" target="_blank" rel="noopener">ISRO — Indian Space Research Organisation</a></li><li><a href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA — Space Science</a></li></ul><p class="small">Mission dates and descriptions in this school project are presented as an educational overview. For formal research, verify details against official ISRO mission records.</p></div>
+</section>
+</main>
+<footer class="footer"><strong>SPACE EXPLORER</strong><br>Black Hole Simulation &amp; India's Rohini Satellite<br>Doon Castle International School<br><span class="small">An educational school project · Created with HTML, CSS and JavaScript</span></footer>
+<script>
+const bc=document.getElementById('blackCanvas'), bctx=bc.getContext('2d');
+let W=0,H=0,particles=[],frame=0,paused=false,gravity=0.6,speed=1;
+function resizeCanvas(c,ctx){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);return [r.width,r.height]}
+function initParticles(){particles=[];for(let i=0;i<170;i++)particles.push({a:Math.random()*Math.PI*2,r:55+Math.random()*Math.min(W,H)*.34,size:.5+Math.random()*1.8,layer:Math.random()})}
+function drawBlackHole(){
+ const [w,h]=resizeCanvas(bc,bctx);W=w;H=h;const cx=w/2,cy=h/2+4,R=Math.min(w,h)*.105;
+ bctx.clearRect(0,0,w,h);
+ // star field
+ for(let i=0;i<90;i++){let x=(i*137.5+frame*.08)%w,y=(i*71.7)%h;bctx.fillStyle=`rgba(190,220,255,${.2+(i%4)*.13})`;bctx.fillRect(x,y,1.2,1.2)}
+ // subtle warped halo
+ let halo=bctx.createRadialGradient(cx,cy,R*.8,cx,cy,R*4.8);halo.addColorStop(0,'rgba(0,0,0,0)');halo.addColorStop(.35,`rgba(87,110,255,${.10+gravity*.08})`);halo.addColorStop(.7,'rgba(77,179,255,.05)');halo.addColorStop(1,'rgba(0,0,0,0)');
+ bctx.fillStyle=halo;bctx.beginPath();bctx.arc(cx,cy,R*4.8,0,Math.PI*2);bctx.fill();
+ // accretion disk, elliptical rings
+ bctx.save();bctx.translate(cx,cy);bctx.rotate(-.12);bctx.scale(1,.34);
+ for(let j=0;j<22;j++){let rr=R*(1.45+j*.105);bctx.beginPath();bctx.ellipse(0,0,rr*1.7,rr*1.7,0,0,Math.PI*2);bctx.strokeStyle=`rgba(${j%2?255:95},${150+j*3},${90+j*4},${.035+(1-j/26)*.13})`;bctx.lineWidth=2+j*.11;bctx.stroke()}
+ bctx.restore();
+ // orbiting glowing particles
+ if(!particles.length)initParticles();
+ particles.forEach((p,i)=>{p.a+=.004*speed*(.65+gravity);let rr=p.r*(.78+gravity*.45);let x=cx+Math.cos(p.a)*rr*1.42,y=cy+Math.sin(p.a)*rr*.48;let glow=bctx.createRadialGradient(x,y,0,x,y,p.size*5);glow.addColorStop(0,'rgba(255,235,190,.95)');glow.addColorStop(1,'rgba(255,145,80,0)');bctx.fillStyle=glow;bctx.beginPath();bctx.arc(x,y,p.size*5,0,Math.PI*2);bctx.fill();bctx.fillStyle=i%3?'#ffc58b':'#9fe8ff';bctx.beginPath();bctx.arc(x,y,p.size,0,Math.PI*2);bctx.fill()});
+ // black centre
+ let core=bctx.createRadialGradient(cx-R*.15,cy-R*.2,R*.1,cx,cy,R*1.35);core.addColorStop(0,'#000');core.addColorStop(.72,'#02030a');core.addColorStop(1,'rgba(0,0,0,0)');
+ bctx.fillStyle=core;bctx.beginPath();bctx.arc(cx,cy,R*1.35,0,Math.PI*2);bctx.fill();
+ bctx.strokeStyle='rgba(255,255,255,.55)';bctx.lineWidth=1;bctx.beginPath();bctx.arc(cx,cy,R,0,Math.PI*2);bctx.stroke();
+ bctx.fillStyle='#c6d8f4';bctx.font='12px system-ui';bctx.textAlign='center';bctx.fillText('EVENT HORIZON',cx,cy+R+25);
+ frame++;
+}
+function animate(){if(!paused)drawBlackHole();requestAnimationFrame(animate)}animate();
+document.getElementById('mass').addEventListener('input',e=>{gravity=Number(e.target.value)/100;document.getElementById('massVal').textContent=e.target.value+'%'});
+document.getElementById('speed').addEventListener('input',e=>{speed=Number(e.target.value)/10;document.getElementById('speedVal').textContent=speed.toFixed(1)+'×'});
+document.getElementById('pauseBtn').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Resume animation':'Pause animation';if(!paused)drawBlackHole()});
+document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('mass').value=60;document.getElementById('speed').value=10;gravity=.6;speed=1;document.getElementById('massVal').textContent='60%';document.getElementById('speedVal').textContent='1.0×';particles=[];drawBlackHole()});
+
+
+// Space Explorer mini-games
+const starStages=['Nebula','Massive star','Supernova','Black hole'];
+let starStep=0;
+function renderStarGame(){
+ const host=document.getElementById('starChoices');host.innerHTML='';
+ ['Supernova','Black hole','Nebula','Massive star'].forEach(stage=>{
+  const b=document.createElement('button');b.textContent=stage;b.onclick=()=>{
+   if(stage===starStages[starStep]){b.disabled=true;b.style.borderColor='#77e0bd';starStep++;
+    document.getElementById('starFeedback').textContent=starStep===4?'Excellent! You completed the massive-star pathway.':'Correct! Now choose the next stage.';
+    if(starStep===4)document.getElementById('starFeedback').textContent='Excellent! You completed the massive-star pathway.';
+   }else document.getElementById('starFeedback').textContent='Not quite. Think about what forms first, before a star shines.';
+  };host.appendChild(b);
+ });
+}
+document.getElementById('starReset').onclick=()=>{starStep=0;document.getElementById('starFeedback').textContent='Tap the stages in order.';renderStarGame()};renderStarGame();
+
+const missionRounds=[
+ {q:'Which mission carried the Smart Sensor Camera?',a:'rsd2',why:'RS-D2 carried the Smart Sensor Camera for Earth-observation experiments.'},
+ {q:'Which Rohini satellite was first successfully placed in orbit by an Indian launch vehicle?',a:'rs1',why:'RS-1 reached orbit on 18 July 1980 using SLV-3.'},
+ {q:'Which mission carried an experimental camera with a linear array of detectors?',a:'rsd1',why:'RS-D1 carried an experimental Earth-observation camera using a linear array of detectors.'},
+ {q:'What was the name of the four-stage experimental launch vehicle?',a:'slv3',why:'SLV-3 means Satellite Launch Vehicle-3.'}
+];let mi=0,missionDone=false;
+function showMission(){document.getElementById('missionClue').textContent=missionRounds[mi].q;document.getElementById('missionFeedback').textContent='';missionDone=false;document.querySelectorAll('#missionOptions button').forEach(b=>b.disabled=false)}
+document.querySelectorAll('#missionOptions button').forEach(b=>b.onclick=()=>{if(missionDone)return;missionDone=true;const ok=b.dataset.answer===missionRounds[mi].a;document.getElementById('missionFeedback').textContent=(ok?'Correct! ':'Good try. ')+missionRounds[mi].why;document.querySelectorAll('#missionOptions button').forEach(x=>x.disabled=true)});
+document.getElementById('missionNext').onclick=()=>{mi=(mi+1)%missionRounds.length;showMission()};showMission();
+
+const tfRounds=[
+ {q:"A black hole's event horizon is a boundary.",a:true,why:'The event horizon marks the boundary beyond which escape to the outside is impossible.'},
+ {q:'Every star eventually becomes a black hole.',a:false,why:'Only some sufficiently massive stellar cores can form black holes.'},
+ {q:'Rohini RS-1 was launched in 1980.',a:true,why:'RS-1 was launched on 18 July 1980.'},
+ {q:'RS-D2 carried an ordinary laptop webcam.',a:false,why:'It carried a scientific Smart Sensor Camera for Earth-observation experiments.'},
+ {q:'Gravity can bend the path of light.',a:true,why:'This effect is called gravitational lensing.'}
+];let ti=0,tfScore=0,tfAnswered=false;
+function showTF(){document.getElementById('tfQuestion').textContent=tfRounds[ti].q;document.getElementById('tfFeedback').textContent='Choose your answer.';tfAnswered=false;document.querySelectorAll('[data-tf]').forEach(b=>b.disabled=false)}
+document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{if(tfAnswered)return;tfAnswered=true;let ok=(b.dataset.tf==='true')===tfRounds[ti].a;if(ok)tfScore++;document.getElementById('tfFeedback').textContent=(ok?'Correct! ':'Not quite. ')+tfRounds[ti].why;document.getElementById('tfScore').textContent='Score: '+tfScore+' / '+(ti+1);document.querySelectorAll('[data-tf]').forEach(x=>x.disabled=true)});
+document.getElementById('tfNext').onclick=()=>{ti=(ti+1)%tfRounds.length;if(ti===0)tfScore=0;document.getElementById('tfScore').textContent='Score: '+tfScore+' / '+ti;showTF()};showTF();
+
+const gravityRounds=[
+ {q:'A particle travels around the black hole while staying outside the event horizon.',a:'orbit',why:'An object can orbit a black hole from a safe distance.'},
+ {q:'Gas and dust form a hot, flattened structure around some black holes.',a:'disk',why:'This structure is called an accretion disk.'},
+ {q:'The particle has crossed the boundary from which it cannot return to the outside.',a:'inside',why:'That boundary is the event horizon.'},
+ {q:'A glowing ring of hot orbiting gas is being shown around the dark centre.',a:'disk',why:'The glowing material represents an accretion disk, outside the event horizon.'}
+];let gi=0;
+function showGravity(){document.getElementById('gravityPrompt').textContent=gravityRounds[gi].q;document.getElementById('gravityFeedback').textContent='Pick the best description.';document.querySelectorAll('[data-gravity]').forEach(b=>b.disabled=false)}
+document.querySelectorAll('[data-gravity]').forEach(b=>b.onclick=()=>{let ok=b.dataset.gravity===gravityRounds[gi].a;document.getElementById('gravityFeedback').textContent=(ok?'Correct! ':'Try the next one. ')+gravityRounds[gi].why;document.querySelectorAll('[data-gravity]').forEach(x=>x.disabled=true)});
+document.getElementById('gravityNext').onclick=()=>{gi=(gi+1)%gravityRounds.length;showGravity()};showGravity();
+
+// Eight-question scored knowledge quiz
+const quizData=[
+ {q:'What is the boundary around a black hole called?',o:['Accretion disk','Event horizon','Nebula','Orbit line'],a:1,e:'The event horizon is the boundary beyond which escape to the outside is impossible.'},
+ {q:'Which part of a black-hole system can glow brightly as gas and dust orbit?',o:['Accretion disk','Singularity','Earths crust','Solar panel'],a:0,e:'The accretion disk is hot orbiting material outside the event horizon.'},
+ {q:'What can happen when a very massive star reaches the end of its life?',o:['It always becomes a planet','Its core may collapse','It becomes a satellite','It stops having gravity'],a:1,e:'If the remaining core is massive enough, it may collapse into a black hole.'},
+ {q:'On what date was Rohini RS-1 launched?',o:['18 July 1980','31 May 1981','17 April 1983','15 August 1969'],a:0,e:'Rohini RS-1 was launched on 18 July 1980.'},
+ {q:'Which launch vehicle placed RS-1 into orbit?',o:['PSLV','GSLV','SLV-3','LVM3'],a:2,e:'RS-1 was launched by India’s experimental SLV-3.'},
+ {q:'Which Rohini mission carried the Smart Sensor Camera?',o:['RS-1','RS-D1','RS-D2','None of them'],a:2,e:'RS-D2 carried a Smart Sensor Camera for Earth-observation experiments.'},
+ {q:'What does gravitational lensing describe?',o:['A satellite changing colour','Gravity bending the path of light','A star making sound','A rocket turning around'],a:1,e:'Gravity can bend light travelling near a massive object.'},
+ {q:'What does an Earth-observation satellite camera help researchers study?',o:['Only distant galaxies','Land, vegetation and water','The inside of black holes','Only radio stations'],a:1,e:'Earth-observation instruments can collect information about land, vegetation and water.'}
+];
+let qi=0,quizScore=0,quizLocked=false;
+function renderQuiz(){
+ const q=quizData[qi];document.getElementById('quizCount').textContent='Question '+(qi+1)+' of '+quizData.length;
+ document.getElementById('quizBar').style.width=(qi/quizData.length*100)+'%';
+ document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';
+ document.getElementById('quizNext').disabled=true;document.getElementById('quizNext').textContent=qi===quizData.length-1?'See my score':'Next question';quizLocked=false;
+ const host=document.getElementById('quizOptions');host.innerHTML='';
+ q.o.forEach((option,index)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+index)+'. '+option;b.onclick=()=>{if(quizLocked)return;quizLocked=true;const ok=index===q.a;if(ok)quizScore++;document.getElementById('quizFeedback').textContent=(ok?'Correct! ':'Not quite. ')+q.e;[...host.children].forEach((x,i)=>{x.disabled=true;if(i===q.a)x.style.borderColor='#77e0bd'});document.getElementById('quizNext').disabled=false;document.getElementById('quizBar').style.width=((qi+1)/quizData.length*100)+'%'};host.appendChild(b)});
+}
+document.getElementById('quizNext').onclick=()=>{if(!quizLocked)return;if(qi<quizData.length-1){qi++;renderQuiz()}else{document.getElementById('quizQuestion').textContent='Mission complete! Your score: '+quizScore+' / '+quizData.length;document.getElementById('quizOptions').innerHTML='';document.getElementById('quizFeedback').textContent=quizScore>=7?'Outstanding space knowledge!':quizScore>=5?'Great work, explorer!':'Good effort! Review the sections and try again.';document.getElementById('quizNext').disabled=true;document.getElementById('quizCount').textContent='Quiz completed'}};
+document.getElementById('quizRestart').onclick=()=>{qi=0;quizScore=0;renderQuiz()};renderQuiz();
+
+// Satellite orbit illustration
+const oc=document.getElementById('orbitCanvas'), octx=oc.getContext('2d');let orbitAngle=0;
+function drawOrbit(){const [w,h]=resizeCanvas(oc,octx),cx=w/2,cy=h/2,R=Math.min(w,h)*.19;octx.clearRect(0,0,w,h);
+ for(let i=0;i<55;i++){octx.fillStyle=`rgba(190,220,255,${.2+(i%3)*.15})`;octx.fillRect((i*97)%w,(i*53)%h,1.3,1.3)}
+ octx.save();octx.translate(cx,cy);octx.rotate(-.18);octx.strokeStyle='rgba(125,204,255,.55)';octx.setLineDash([5,7]);octx.beginPath();octx.ellipse(0,0,R*2.05,R*.9,0,0,Math.PI*2);octx.stroke();octx.setLineDash([]);octx.restore();
+ let g=octx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R*1.2);g.addColorStop(0,'#6cc8ff');g.addColorStop(.55,'#2369b5');g.addColorStop(1,'#0a234d');octx.fillStyle=g;octx.beginPath();octx.arc(cx,cy,R,0,Math.PI*2);octx.fill();
+ // continents, stylized
+ octx.fillStyle='rgba(93,207,157,.75)';octx.beginPath();octx.ellipse(cx-R*.25,cy-R*.15,R*.25,R*.42,-.4,0,Math.PI*2);octx.ellipse(cx+R*.34,cy+R*.1,R*.2,R*.3,.5,0,Math.PI*2);octx.fill();
+ orbitAngle+=.012;let sx=cx+Math.cos(orbitAngle)*R*2.05,sy=cy+Math.sin(orbitAngle)*R*.9;
+ octx.save();octx.translate(sx,sy);octx.rotate(orbitAngle);octx.fillStyle='#c7e9ff';octx.fillRect(-8,-5,16,10);octx.fillStyle='#4da7e8';octx.fillRect(-23,-4,12,8);octx.fillRect(11,-4,12,8);octx.restore();
+ octx.fillStyle='#e6f3ff';octx.font='12px system-ui';octx.textAlign='center';octx.fillText('EARTH',cx,cy+R+22);octx.fillText('SATELLITE',sx,sy-17);
+ requestAnimationFrame(drawOrbit)}
+drawOrbit();
+
+// Mission detail selector
+const missions={
+ rs1:{year:'1980',title:'Rohini RS-1',date:'18 July 1980',mass:'About 35 kg',status:'Successful mission',body:'RS-1 was launched by SLV-3 and became the first satellite successfully placed in orbit by an Indian launch vehicle. It carried instruments to study satellite performance and conditions in orbit.'},
+ rsd1:{year:'1981',title:'Rohini RS-D1',date:'31 May 1981',mass:'About 38 kg',status:'Experimental mission',body:'RS-D1 carried an experimental Earth-observation camera with a linear array of detectors. It did not reach its intended orbit and remained in orbit for about nine days. The experiment still provided useful technical experience.'},
+ rsd2:{year:'1983',title:'Rohini RS-D2',date:'17 April 1983',mass:'About 41.5 kg',status:'Successful mission',body:'RS-D2 carried a Smart Sensor Camera for Earth-observation experiments. It collected images in visible and infrared bands to help study land features, vegetation and water.'}
+};
+document.querySelectorAll('.mission').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.mission').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let m=missions[btn.dataset.mission];document.getElementById('missionInfo').innerHTML=`<span class="pill">${m.status.toUpperCase()}</span><div class="big">${m.year}</div><h3>${m.title}</h3><p><b>Launch date:</b> ${m.date}</p><p><b>Approximate mass:</b> ${m.mass}</p><p>${m.body}</p><p class="small">Launch vehicle: SLV-3</p>`}));
+window.addEventListener('resize',()=>{particles=[];drawBlackHole()});
+</script>
+</body></html>
